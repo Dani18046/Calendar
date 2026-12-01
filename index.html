@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎄</title>
+<style>
+/* ===== VARIABLES DE COLOR (cámbialas aquí) ===== */
+:root{
+  --vino:#6b1426; --vino2:#4a0d1a; --pino:#1f4a35; --pino2:#133425;
+  --crema:#f6ecd6; --oro:#d9aa4b; --oro2:#f3d98a; --nieve:#fffdf8;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--crema);font-family:'Georgia','Palatino Linotype',serif;line-height:1.6;
+  /* Fondo: habitación cálida con luz de velas */
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(243,217,138,.22),transparent 45%),
+    radial-gradient(ellipse at 85% 10%,rgba(217,170,75,.15),transparent 40%),
+    radial-gradient(ellipse at 50% 100%,rgba(107,20,38,.6),transparent 60%),
+    linear-gradient(180deg,#2a0a14,#1a2a20 70%,#12241b);
+  background-attachment:fixed;overflow-x:hidden;
+}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}#fx{z-index:60}
+
+/* Luces navideñas */
+.lights{position:fixed;top:0;left:0;right:0;height:26px;z-index:5;pointer-events:none;
+  background:
+    radial-gradient(circle,#ff5a5a 0 5px,transparent 6px) 0 8px/60px 26px repeat-x,
+    radial-gradient(circle,var(--oro2) 0 5px,transparent 6px) 15px 12px/60px 26px repeat-x,
+    radial-gradient(circle,#7fe0a0 0 5px,transparent 6px) 30px 8px/60px 26px repeat-x,
+    radial-gradient(circle,#fff 0 5px,transparent 6px) 45px 12px/60px 26px repeat-x;
+  filter:drop-shadow(0 0 5px rgba(255,230,150,.9));animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+
+/* Controles */
+.controls{position:fixed;top:36px;right:12px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.controls button{background:rgba(74,13,26,.85);color:var(--oro2);border:1px solid var(--oro);
+  border-radius:20px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.3s;backdrop-filter:blur(4px)}
+.controls button:hover{background:var(--vino);box-shadow:0 0 14px rgba(243,217,138,.5)}
+.controls button:focus-visible,.close:focus-visible,.door:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
+
+main{position:relative;z-index:10;max-width:980px;margin:0 auto;padding:90px 16px 60px}
+header{text-align:center;margin-bottom:34px}
+.deco{font-size:1.8rem;letter-spacing:.4rem;margin-bottom:6px;filter:drop-shadow(0 0 8px rgba(243,217,138,.6))}
+h1{font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive;font-weight:400;
+  font-size:clamp(2.3rem,8vw,4.4rem);line-height:1.1;color:var(--oro2);
+  text-shadow:0 0 22px rgba(243,217,138,.55),0 3px 0 var(--vino2)}
+.sub{font-style:italic;font-size:clamp(1rem,3vw,1.25rem);margin:10px auto 22px;max-width:34ch}
+
+.countdown{display:flex;gap:10px;justify-content:center}
+.countdown div{background:linear-gradient(160deg,var(--vino),var(--vino2));border:1px solid var(--oro);
+  border-radius:14px;padding:10px 6px;min-width:70px;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 12px rgba(243,217,138,.15)}
+.countdown b{display:block;font-size:clamp(1.4rem,6vw,2.1rem);color:var(--nieve)}
+.countdown span{font-size:.75rem;color:var(--oro2)}
+.xmas-msg{margin-top:16px;font-size:1.4rem;color:var(--oro2);animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.04);text-shadow:0 0 18px var(--oro2)}}
+
+.progress-wrap{max-width:360px;margin:22px auto 0}
+.progress{height:12px;border-radius:8px;background:rgba(255,253,248,.15);border:1px solid var(--oro);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--oro2));transition:width .8s}
+.progress-wrap small{color:var(--oro2)}
+
+/* ===== CUADRÍCULA Y PUERTAS ===== */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,1fr);gap:16px}}
+.door{position:relative;aspect-ratio:1;perspective:700px;border:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.door .face{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid var(--oro);box-shadow:0 8px 16px rgba(0,0,0,.45);transform-origin:left center;transition:transform .7s cubic-bezier(.4,.1,.2,1),box-shadow .3s;
+  overflow:hidden}
+.door .inside{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,6vw,2.4rem);
+  background:radial-gradient(circle,var(--oro2),#8a5a14);box-shadow:inset 0 0 14px rgba(0,0,0,.5)}
+.door .face b{font-size:clamp(1.2rem,5vw,1.9rem);color:var(--nieve);text-shadow:0 2px 4px rgba(0,0,0,.6);position:relative;z-index:2}
+.door .face em{font-style:normal;font-size:clamp(.9rem,3vw,1.2rem);position:relative;z-index:2}
+.door:hover:not(.locked) .face{box-shadow:0 10px 24px rgba(243,217,138,.5)}
+.door:hover:not(.locked){transform:translateY(-3px)}
+.door{transition:transform .3s}
+.door.open .face{transform:rotateY(-115deg)}
+.door.locked .face{filter:saturate(.7) brightness(.88)}
+.door.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(5px) rotate(2deg)}}
+
+/* Diseños distintos por casilla (se asignan con la clase t0..t5) */
+.t0 .face{background:repeating-linear-gradient(90deg,transparent 0 46%,var(--oro) 46% 54%,transparent 54%),linear-gradient(160deg,#8c1b33,var(--vino2))} /* regalo con cinta */
+.t1 .face{background:repeating-linear-gradient(45deg,var(--pino) 0 10px,var(--pino2) 10px 20px)} /* cuadros pino */
+.t2 .face{background:linear-gradient(135deg,var(--crema) 50%,#e8d6b0 50%);color:var(--vino)}.t2 .face b{color:var(--vino);text-shadow:none} /* sobre */
+.t3 .face{background:repeating-linear-gradient(-45deg,var(--vino) 0 9px,var(--nieve) 9px 18px)}.t3 .face b{background:var(--vino);padding:0 8px;border-radius:8px} /* bastón */
+.t4 .face{background:radial-gradient(circle at 30% 25%,#2d6b4c,var(--pino2));border-radius:50% 50% 12px 12px} /* adorno */
+.t5 .face{background:linear-gradient(180deg,#27466b,#142540);} /* ventana noche */
+.t5 .face::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/16px 16px;opacity:.5}
+.door.today::after{content:"";position:absolute;inset:-5px;border-radius:16px;border:2px dashed var(--oro2);animation:pulse 2s infinite}
+
+/* ===== VENTANA EMERGENTE (tarjeta premium) ===== */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,3,6,.75);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.card{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;text-align:center;padding:34px 24px 28px;border-radius:18px;color:#3a1a1f;
+  background:radial-gradient(circle at 50% 0,#fffdf8,var(--crema));border:3px double var(--oro);
+  box-shadow:0 0 0 6px var(--vino),0 0 40px rgba(243,217,138,.6),0 20px 50px rgba(0,0,0,.6);animation:pop .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-3deg);opacity:0}}
+.card-icon{font-size:3rem;filter:drop-shadow(0 0 10px var(--oro))}
+.card small{color:var(--vino);letter-spacing:.1em}
+.card h2{font-family:'Brush Script MT','Segoe Script',cursive;font-weight:400;font-size:2rem;color:var(--vino);margin:4px 0 12px}
+.card p,.card li{margin-bottom:10px;text-align:left}.card ul,.card ol{padding-left:22px;text-align:left}
+.card .big{font-size:1.3rem;font-style:italic;text-align:center}
+.close{position:absolute;top:8px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--oro);background:var(--vino);color:var(--oro2);font-size:1rem;cursor:pointer}
+.msg-lock{color:var(--vino);font-style:italic;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;max-width:min(92vw,420px);padding:10px 18px;border-radius:24px;background:var(--vino2);color:var(--oro2);border:1px solid var(--oro);box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:.9rem;text-align:center}
+.toast[hidden]{display:none}.toast.show{animation:toastin .4s ease}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,14px)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+
+<!-- Controles -->
+<div class="controls">
+  <button id="btnSnow" aria-pressed="true">❄ Snow: yes</button>
+  <button id="btnMusic" aria-pressed="false">♪ Music: no</button>
+</div>
+
+<main>
+  <p id="previewNote" hidden style="text-align:center;font-size:.8rem;color:#f3d98a;margin-bottom:8px">Vista previa: simulando el 12 de diciembre</p>
+  <header>
+    <div class="deco" aria-hidden="true">🎄 🔔 ⛄ 🎁 🍬 🎄</div>
+    <h1>Our first december together 🍓🦊</h1>
+    <p class="sub">24 days, letters every day since 1 of december, read ONLY ONE every day  🫵 .</p>
+
+    <div id="countdown" class="countdown" aria-live="off">
+      <div><b id="cd-d">0</b><span>Days</span></div>
+      <div><b id="cd-h">0</b><span>Hours</span></div>
+      <div><b id="cd-m">0</b><span>Minutes</span></div>
+      <div><b id="cd-s">0</b><span>Seconds</span></div>
+    </div>
+    <p id="xmasMsg" class="xmas-msg" hidden>🎄 ¡Merry christmas! Te amo mucho my love. 🎄</p>
+
+    <div class="progress-wrap">
+      <div class="progress"><i id="bar"></i></div>
+      <small id="progressText">0 of 24 surprises</small>
+    </div>
+  </header>
+
+  <section id="grid" class="grid" aria-label="Calendario de adviento"></section>
+  <footer style="text-align:center;margin-top:28px"><button id="btnReset" style="background:none;border:1px solid #d9aa4b;color:#f3d98a;border-radius:16px;padding:6px 14px;font:inherit;font-size:.8rem;cursor:pointer;opacity:.7">Reset calendar</button></footer>
+</main>
+
+<!-- Ventana emergente -->
+<div id="modal" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="Close">✕</button>
+    <div class="card-icon" id="mIcon"></div>
+    <small id="mDay"></small>
+    <h2 id="mTitle"></h2>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+/* =========================================================
+   CALENDARIO DE ADVIENTO - script.js
+   Secciones: 1) Ajustes  2) Sorpresas  3) Calendario
+              4) Contador  5) Nieve  6) Confeti  7) Música
+   ========================================================= */
+'use strict';
+
+/* ---------- 1) AJUSTES ---------- */
+// Para PROBAR antes de diciembre pon true y elige un día (ej. 12 de diciembre).
+const MODO_PRUEBA = false; // Para probar días futuros pon true (simula FECHA_PRUEBA). Déjalo en false para el regalo.
+const FECHA_PRUEBA = new Date(new Date().getFullYear(), 11, 12, 10, 0, 0);
+const STORAGE_KEY = 'adviento-abiertas';
+
+const ahora = () => (MODO_PRUEBA ? FECHA_PRUEBA : new Date());
+const $ = (id) => document.getElementById(id);
+
+/* ---------- 2) SORPRESAS (edita textos aquí) ---------- */
+const S = [
+  { i:'🎄', t:'Welcome to december', h:'<p class="big">Another month of loving you 🩷.</p><p>December a month that i love so much. I can not wait share all my decembers with you and my family, eating natilla and buñuelos, dancing together until midnight, and beginning a year that we will always cherish in our hearts 🩷 .</p>' },
+  { i:'✨', t:'Remember....', h:'<p class="big">“The firs december of many more 🎄.”</p><p>We will be together forever, and we will do our best to improve, to keep choosing each other, to grow up, and to continue doing  everything together⭐.</p>' },
+  { i:'🎬', t:'Chirstmas movies', h:'<p>Movies i would like to wath with you in Chirstmas 👀. <b>Elf</b> (To laught), <b>Home alone</b> (To nostalgic and beautiful) o <b>Klauss</b></p><p>I want to watch with you many movies of Disney about Christmas🥺.</p>' },
+  { i:'🎶', t:'Chirstmas songs', h:'<p>Listen in my playlist 🎄.<b>“Faltan cinco pa las doce”</b>, <b>“El hijo ausente”</b> or <b>“Cariñito”</b>.</p><p>These songs are only colombian, i want to you learn about my december music, if you will be colombian you need to learn and dance these songs 🫵.</p>' },
+  { i:'💛', t:'Challenge', h:'<p><b>Challenge of today🤔.</b> Text me about how you fell in love with me.</p><ul><li>Share some country style Chirstmas music with me.</li><li>Tell me what you usually do at in Christmas.</li><li>Send me every in our chat of whastsapp pleasee🫵.</li></ul>' },
+  { i:'💌', t:'You are very valuable to me', h:'<p>My love hermoso:✨</p><p>This letter is to remind you how wonderful you are and how much I value and love you. Thank you for every moment you share with me, whether small or large, everything is more beautiful when it’s with you..</p><p>With all my heart 🦊.</p>' },
+  { i:'📸', t:'A memory to keep', h:'<p>Find the photo of me that you like the most.</p><p>Tell me why it’s the photo you like the most. <i>“Send me in our chat”👀.</i></p>' },
+  { i:'☕', t:'Chat background', h:'<ol><li>Find and choose several images that you really like.</li><li>Send me the images in our chat.</li><li>Let s choose an image to be the background of our screen in our WhatsApp chat.</li><li>Lets choose a nice image for our chats🥺.</li></ol>' },
+  { i:'🌟', t:'Motivational phrase', h:'<p class="big">“Even the longest night, warm and illuminated”</p><p>What seems big today becomes small, step by step; we can handle anything ✨.</p>' },
+  { i:'🕯️', t:'Draw', h:'<p><b>Challenge:</b> Draw what you like most about yourself.</p><p>Send me in our chat please🫵.</p>' },
+  { i:'⛄', t:'Things i like about you', h:'<p>One of the things I like most about you and admire is how intelligent you are and how hard you work to achieve things, it’s truly incredible.</p><p>I love the way you look at me, it’s something unique—you make me feel like I’m in heaven ⭐.</p>' },
+  { i:'🙏', t:'Things to be grateful for', h:'<p>Tell me the things you are grateful for in your life.</p><ul><li>About your family.</li><li>About your friends.</li><li>About your life.</li><li>About yourself.</li><li>Send me in our chat please🫵.</li></ul>' },
+  { i:'🎨', t:'The house of your dreams', h:'<p>Tell me everything about your dream home.</p><p>It doesn’t have to be perfect, just the way you like it, send it to me in our chat ✨.</p>' },
+  { i:'❤️', t:'Yours regrets...', h:'<p>Tell me about your regrets, tell me everything. I want to know everything about you, tell me about everything you regret, in our chat please 🫵.</p>' },
+  { i:'🎁', t:'Coupon', h:'<p class="big">🧸 Coupon valid for today 🧸</p><p>Tell me whatever you want about me, and I’ll do it 👀.</p>' },
+  { i:'🐉', t:'Things for improvement', h:'<p>Tell me about things we need to improve.<b>Actitude</b>, <b>Emotions</b> o <b>coustoms</b>.</p><p>Tell me everything you feel so that we can both improve ⭐.</p>' },
+  { i:'🌈', t:'You are the best.', h:'<p class="big">You are doing the best you can; you are perfect just as you are.</p><p>I cherish every part of you, you are incredible and the most beautiful girl in my life, you are my everything, and you will be my everything forever🥺.</p>' },
+  { i:'🏠', t:'Your fears', h:'<p>Tell me each one of your fears <b>Tell everything</b>.</p><p>I want to know more about you so I can learn from you👀.</p>' },
+  { i:'🎧', t:'Your life', h:'<ol><li>Tell me if your life has improved.</li><li>Your emotions</li><li>Your peace mind</li><li>Your changes</li><li>About me</li><li>In our chat please🫵.</li></ol>' },
+  { i:'📮', t:'Your wishes', h:'<p>Tell me your wishes for the coming year.</p><p>Your goals and objectives <b>In our chat please🤔</b>.</p>' },
+  { i:'🌠', t:'Wishes for a future with me', h:'<p>What will we look like in 5 years?.</p><p class="big">Tell me what you most want us to achieve together in the next five years✨.</p>' },
+  { i:'🕵️', t:'Challenge', h:'<p><b>🤔</b> I’ve always wanted a video with kisses from you.</p><p>send meeeee ehhhhh🫵.</p>' },
+  { i:'🔔', t:'Almost Christmas', h:'<p>Tomorrow is Christmas, and I wish you the very best; may you share this time with the people you love most in your life and enjoy this very special day ✨.</p>' },
+  { i:'🎅', t:'¡Merry Christmas!', h:'<p>Bombon:</p><p>This is one of many Decembers we will spend together, even though I am not with you, I have always felt the love you have for me. Let’s achieve all our goals together, and let’s be there for each other for the rest of our lives.</p><p>I love you very much and wish you the best, I will always be there for you, every single day of your life. You are the greatest gift I have ever received.</p><p class="big">✨ With all my love and heart for you ¡Merry Christmas! ✨</p>' }
+];
+
+/* ---------- 3) CALENDARIO ---------- */
+const ICONOS_PUERTA = ['🎁','🎄','✉️','🍬','🔔','🌙']; // uno por diseño t0..t5
+let abiertas = [];
+try { abiertas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { abiertas = []; }
+const guardar = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(abiertas)); } catch (e) {} };
+
+/* La cuenta empieza el día que se abre la casilla 1 (se guarda en localStorage).
+   Día 2 = un día después, día 3 = dos días después, etc. */
+const START_KEY = 'adviento-inicio';
+let inicio = null; // fecha de inicio guardada como 'año-mes-día'
+try { inicio = localStorage.getItem(START_KEY); } catch (e) {}
+function medianoche(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function fechaInicio() { if (!inicio) return null; const p = inicio.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function diaActual() { return Math.round((medianoche(ahora()) - refInicio()) / 864e5) + 1; }
+// ¿Ya llegó la fecha de esta casilla? (todas se pueden abrir, pero si no llegó, se muestra un aviso)
+function disponible(n) { return diaActual() >= n; }
+// Fecha base de la cuenta: la del día en que se abrió el 1, o el 1 de diciembre si aún no se empezó
+function refInicio() {
+  const i = fechaInicio();
+  if (i) return i;
+  const d = ahora();
+  const y = (d.getMonth() === 11 && d.getDate() >= 26) ? d.getFullYear() + 1 : d.getFullYear();
+  return new Date(y, 11, 1);
+}
+
+function crearPuertas() {
+  const grid = $('grid');
+  grid.innerHTML = '';
+  for (let n = 1; n <= 24; n++) {
+    const b = document.createElement('button');
+    b.className = 'door t' + ((n - 1) % 6);
+    b.dataset.n = n;
+    b.innerHTML = '<div class="inside">' + S[n - 1].i + '</div><div class="face"><em>' + ICONOS_PUERTA[(n - 1) % 6] + '</em><b>' + n + '</b></div>';
+    b.addEventListener('click', () => clicPuerta(n, b));
+    // El aviso aparece cuando el cursor se posa sobre la casilla y se va al salir
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !disponible(n)) avisar(n); });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') ocultarAviso(); });
+    grid.appendChild(b);
+  }
+  actualizarPuertas();
+}
+
+function actualizarPuertas() {
+  const hoy = ahora();
+  document.querySelectorAll('.door').forEach((b) => {
+    const n = +b.dataset.n;
+    const ok = disponible(n);
+    b.classList.toggle('locked', !ok);
+    b.classList.toggle('open', abiertas.includes(n));
+    b.classList.toggle('today', ok && diaActual() === n && !abiertas.includes(n));
+    b.setAttribute('aria-label', 'Day ' + n + (ok ? '' : ' (aún cerrado)'));
+  });
+  const total = abiertas.length;
+  $('bar').style.width = (total / 24 * 100) + '%';
+  $('progressText').textContent = total + ' of 24 surprises unlocked';
+}
+
+function clicPuerta(n, b) {
+  if (!disponible(n)) { if (puedeHover) ocultarAviso(); else avisar(n); } // en celular (sin cursor) el aviso sale al tocar; la casilla sí se abre
+  if (n === 1 && !inicio && ahora().getMonth() === 11) { // al abrir el día 1 por primera vez, empieza la cuenta
+    const d = ahora();
+    inicio = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    try { localStorage.setItem(START_KEY, inicio); } catch (e) {}
+  }
+  if (!abiertas.includes(n)) { abiertas.push(n); guardar(); }
+  b.classList.add('open');
+  const r = b.getBoundingClientRect();
+  chispas(r.left + r.width / 2, r.top + r.height / 2, n === 24 ? 140 : 40);
+  setTimeout(() => { abrirModal(S[n - 1].i, n, S[n - 1].t, S[n - 1].h); actualizarPuertas(); }, 550);
+  if (n === 24) setTimeout(confetiDorado, 600);
+}
+
+/* Aviso pequeño: "no abras hasta el X de diciembre" */
+let toastT = null;
+const puedeHover = window.matchMedia('(hover: hover)').matches; // true en computadora
+function ocultarAviso() { clearTimeout(toastT); $('toast').hidden = true; }
+function avisar(n) {
+  const t = $('toast'), i = refInicio();
+  const f = new Date(i.getFullYear(), i.getMonth(), i.getDate() + n - 1);
+  t.textContent = '🔒  Its not time yet my love, do not ope until ' + f.toLocaleDateString('es', { day: 'numeric', month: 'long' }) + '.';
+  t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastT);
+  if (!puedeHover) toastT = setTimeout(() => { t.hidden = true; }, 4500); // en computadora se queda mientras el cursor esté encima
+}
+
+/* Ventana emergente */
+let ultimoFoco = null;
+function abrirModal(icono, n, titulo, html) {
+  ultimoFoco = document.activeElement;
+  $('mIcon').textContent = icono;
+  $('mDay').textContent = 'Day ' + n + ' of December';
+  $('mTitle').textContent = titulo;
+  $('mBody').innerHTML = html;
+  $('modal').hidden = false;
+  $('mClose').focus();
+}
+function cerrarModal() { $('modal').hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
+$('mClose').addEventListener('click', cerrarModal);
+$('modal').addEventListener('click', (e) => { if (e.target === $('modal')) cerrarModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').hidden) cerrarModal(); });
+
+/* ---------- 4) CONTADOR ---------- */
+function tick() {
+  const d = ahora();
+  const y = d.getFullYear();
+  let meta = new Date(y, 11, 25, 0, 0, 0);
+  const esNavidad = d.getMonth() === 11 && d.getDate() === 25;
+  $('xmasMsg').hidden = !esNavidad;
+  $('countdown').hidden = esNavidad;
+  if (d >= new Date(y, 11, 26)) meta = new Date(y + 1, 11, 25, 0, 0, 0); // ya pasó: siguiente año
+  const diff = Math.max(0, meta - d);
+  $('cd-d').textContent = Math.floor(diff / 864e5);
+  $('cd-h').textContent = Math.floor(diff % 864e5 / 36e5);
+  $('cd-m').textContent = Math.floor(diff % 36e5 / 6e4);
+  $('cd-s').textContent = Math.floor(diff % 6e4 / 1e3);
+}
+let fechaDia = ahora().getDate();
+setInterval(() => {
+  if (MODO_PRUEBA) { tick(); return; }
+  tick();
+  if (ahora().getDate() !== fechaDia) { fechaDia = ahora().getDate(); actualizarPuertas(); }
+}, 1000);
+
+/* ---------- 5) NIEVE ---------- */
+const cs = $('snow'), cx = cs.getContext('2d');
+let nieveOn = true, copos = [];
+function ajustar() { cs.width = innerWidth; cs.height = innerHeight; $('fx').width = innerWidth; $('fx').height = innerHeight; }
+addEventListener('resize', ajustar); ajustar();
+function crearCopos() {
+  const n = Math.min(110, Math.floor(innerWidth / 10));
+  copos = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2.8 + 1, v: Math.random() * .6 + .25, o: Math.random() * Math.PI * 2 }));
+}
+crearCopos();
+function nevar() {
+  cx.clearRect(0, 0, cs.width, cs.height);
+  if (nieveOn) {
+    cx.fillStyle = 'rgba(255,253,248,.85)';
+    copos.forEach((c) => {
+      c.y += c.v; c.o += .01; c.x += Math.sin(c.o) * .4;
+      if (c.y > cs.height + 5) { c.y = -5; c.x = Math.random() * cs.width; }
+      cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.283); cx.fill();
+    });
+  }
+  requestAnimationFrame(nevar);
+}
+nevar();
+$('btnSnow').addEventListener('click', function () {
+  nieveOn = !nieveOn;
+  this.textContent = '❄ Snow: ' + (nieveOn ? 'sí' : 'no');
+  this.setAttribute('aria-pressed', nieveOn);
+});
+
+/* ---------- 6) CHISPAS Y CONFETI ---------- */
+const fx = $('fx'), fc = fx.getContext('2d');
+let parts = [], animando = false;
+function chispas(x, y, cant) {
+  const col = ['#f3d98a', '#d9aa4b', '#fffdf8', '#ff8a8a'];
+  for (let i = 0; i < cant; i++) {
+    const a = Math.random() * 6.283, v = Math.random() * 5 + 1;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, g: .08, life: 60 + Math.random() * 40, c: col[i % 4], s: Math.random() * 3 + 1.5, star: i % 3 === 0 });
+  }
+  if (!animando) { animando = true; animar(); }
+}
+function confetiDorado() {
+  for (let k = 0; k < 6; k++) setTimeout(() => chispas(Math.random() * innerWidth, innerHeight * .25, 90), k * 300);
+}
+function animar() {
+  fc.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter((p) => p.life > 0);
+  parts.forEach((p) => {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life--;
+    fc.globalAlpha = Math.min(1, p.life / 30); fc.fillStyle = p.c;
+    if (p.star) { fc.font = (p.s * 5) + 'px serif'; fc.fillText('✦', p.x, p.y); }
+    else fc.fillRect(p.x, p.y, p.s, p.s * 1.6);
+  });
+  fc.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(animar); else { animando = false; fc.clearRect(0, 0, fx.width, fx.height); }
+}
+
+/* ---------- 7) MÚSICA (generada con Web Audio, sin archivos) ---------- */
+let audio = null, musicaOn = false, timer = null, paso = 0;
+// Notas (Hz) de una melodía navideña sencilla; 0 = silencio
+const MELODIA = [659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0,698,698,698,698,698,659,659,659,659,587,587,659,587,0,784,0];
+function sonar() {
+  if (!musicaOn) return;
+  const f = MELODIA[paso % MELODIA.length]; paso++;
+  if (f) {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .5);
+  }
+  timer = setTimeout(sonar, 320);
+}
+$('btnMusic').addEventListener('click', function () {
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    musicaOn = !musicaOn;
+    clearTimeout(timer);
+    if (musicaOn) sonar();
+    this.textContent = '♪ Músic: ' + (musicaOn ? 'sí' : 'no');
+    this.setAttribute('aria-pressed', musicaOn);
+  } catch (e) { this.textContent = '♪ No aviable'; }
+});
+
+/* Reiniciar: borra el progreso y la fecha de inicio (útil tras probarlo) */
+$('btnReset').addEventListener('click', () => {
+  if (!confirm('¿Do you want to reset the calendar? Progress will be eraser, and the account will start over ehhh  🫵 .')) return;
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(START_KEY); } catch (e) {}
+  location.reload();
+});
+
+/* ---------- INICIO ---------- */
+crearPuertas();
+tick();
+$('previewNote').hidden = !MODO_PRUEBA;
+</script>
+</body>
+</html>
